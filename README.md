@@ -8,6 +8,7 @@
 - pytest
 - Faker
 - Page Object Model
+- Allure Report
  
 ## Что покрыто тестами
 - Успешный логин
@@ -17,10 +18,23 @@
 ## Структура
 - `pages/` — Page Object классы
 - `tests/` — тесты
-- `conftest.py` — фикстура браузера
+- `conftest.py` — фикстура браузера и скриншот в Allure при падении теста
  
 ## Запуск
 ```bash
 pip install -r requirements.txt
 pytest
+```
+ 
+## Allure-отчёт
+Для отчёта нужен Node.js и Allure Report 3:
+```bash
+npm install -g allure
+```
+ 
+Запуск тестов и открытие отчёта:
+```bash
+pytest --alluredir=allure-results --clean-alluredir
+allure generate allure-results --clean
+allure open
 ```
